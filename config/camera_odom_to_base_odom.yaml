@@ -1,0 +1,17 @@
+camera_odom_to_base_odom:
+  ros__parameters:
+    input_odom_topic: /visual_slam/tracking/odometry
+    output_odom_topic: /odometry/visual_slam_base
+
+    robot_base_frame: base_link
+    camera_frame: zed_camera_center
+    output_odom_frame: odom_vslam
+
+    tf_timeout_sec: 0.05
+
+    # Keep false when robot_localization or another localization node owns odom->base_link TF.
+    publish_tf: false
+
+    # Keep false while the head can move.
+    # Pose is useful; twist needs head joint velocity compensation.
+    copy_twist: false

@@ -1,0 +1,24 @@
+# ROS / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+
+# Editor
+.vscode/
+.idea/
+
+# Bags / logs / debug data
+*.bag
+*.db3
+*.mcap
+*.log
+
+# System
+.DS_Store

@@ -1,0 +1,43 @@
+visual_slam_node:
+  ros__parameters:
+    # Single stereo camera = two image streams.
+    num_cameras: 2
+    min_num_images: 2
+
+    # ZED wrapper publishes rectified gray images.
+    rectified_images: true
+
+    # 0 = multi-camera / stereo-only.
+    # 1 = VIO with IMU. Do not start with this.
+    # 2 = RGB-D tracking.
+    tracking_mode: 0
+
+    # Mode B rule:
+    # The head moves, so Visual SLAM must estimate camera-rig odometry,
+    # not base_link odometry.
+    base_frame: zed_camera_center
+    odom_frame: odom_vslam
+    map_frame: map_vslam
+
+    camera_optical_frames:
+      - zed_left_camera_optical_frame
+      - zed_right_camera_optical_frame
+
+    # Keep TF disabled in Mode B.
+    # A separate converter node will compute base_link odometry.
+    publish_map_to_odom_tf: false
+    publish_odom_to_base_tf: false
+
+    # Debug / visualization
+    enable_slam_visualization: true
+    enable_observations_view: true
+    enable_landmarks_view: true
+
+    # Start conservative.
+    enable_image_denoising: false
+
+    # Initial values. Tune after checking actual jitter.
+    sync_matching_threshold_ms: 5.0
+    image_jitter_threshold_ms: 40.0
+
+    verbosity: 1
