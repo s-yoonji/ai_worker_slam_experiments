@@ -1,0 +1,30 @@
+ARG BASE_IMAGE=ubuntu:24.04
+FROM ${BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    apt-get update && apt-get install -y --no-install-recommends \
+        ros-jazzy-isaac-ros-visual-slam \
+        ros-jazzy-isaac-ros-nvblox \
+        ros-jazzy-rviz2 \
+        ros-jazzy-tf2-tools \
+        ros-jazzy-robot-localization \
+        ros-jazzy-image-transport \
+        ros-jazzy-compressed-image-transport \
+        ros-jazzy-nav-msgs \
+        ros-jazzy-sensor-msgs \
+        ros-jazzy-geometry-msgs \
+        ros-jazzy-visualization-msgs \
+        ros-jazzy-rclpy \
+        ros-jazzy-launch-ros \
+        x11-apps \
+        && rm -rf /var/lib/apt/lists/*
+
+RUN printf '\n# AI Worker VSLAM/Nvblox setup\n' >> /etc/bash.bashrc && \
+    printf 'export ISAAC_ROS_WS=/workspaces/isaac_ros-dev\n' >> /etc/bash.bashrc && \
+    printf 'export ROS_LOCALHOST_ONLY=0\n' >> /etc/bash.bashrc && \
+    printf 'if [ -z "$ROS_DOMAIN_ID" ]; then export ROS_DOMAIN_ID=0; fi\n' >> /etc/bash.bashrc && \
+    printf 'cd /workspaces/isaac_ros-dev 2>/dev/null || true\n' >> /etc/bash.bashrc && \
+    printf 'if [ -f /opt/ros/jazzy/setup.bash ]; then source /opt/ros/jazzy/setup.bash; fi\n' >> /etc/bash.bashrc && \
+    printf 'if [ -f /workspaces/isaac_ros-dev/install/setup.bash ]; then source /workspaces/isaac_ros-dev/install/setup.bash; fi\n' >> /etc/bash.bashrc

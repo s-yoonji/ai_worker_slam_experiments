@@ -1,0 +1,47 @@
+nvblox_node:
+  ros__parameters:
+    global_frame: odom_vslam
+
+    use_tf_transforms: false
+    use_topic_transforms: true
+    pose_frame: zed_camera_center
+
+    num_cameras: 1
+
+    mapping_type: static_tsdf
+
+    use_depth: true
+    use_color: true
+    use_lidar: false
+
+    input_qos: SENSOR_DATA
+
+    voxel_size: 0.05
+
+    tick_period_ms: 10
+    integrate_depth_rate_hz: 30.0
+    integrate_color_rate_hz: 5.0
+    update_mesh_rate_hz: 2.0
+    update_esdf_rate_hz: 5.0
+    publish_layer_rate_hz: 2.0
+    publish_debug_vis_rate_hz: 1.0
+
+    map_clearing_frame_id: zed_camera_center
+    map_clearing_radius_m: 7.0
+
+    esdf_slice_bounds_visualization_attachment_frame_id: zed_camera_center
+    workspace_height_bounds_visualization_attachment_frame_id: zed_camera_center
+
+    print_rates_to_console: false
+    print_timings_to_console: false
+    print_delays_to_console: false
+    print_queue_drops_to_console: false
+
+    layer_visualization_min_tsdf_weight: 0.1
+    layer_visualization_exclusion_radius_m: 7.0
+    max_back_projection_distance: 7.0
+
+    static_mapper:
+      projective_integrator_max_integration_distance_m: 5.0
+      projective_integrator_truncation_distance_vox: 4.0
+      mesh_integrator_min_weight: 0.1
